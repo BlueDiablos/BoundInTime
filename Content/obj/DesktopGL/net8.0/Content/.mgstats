@@ -1,0 +1,3 @@
+Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"/home/joe/RiderProjects/LearnGameDev/Content/laser.png","/home/joe/RiderProjects/LearnGameDev/Content/bin/DesktopGL/Content/laser.xnb","TextureProcessor","Texture2DContent",322,2009,0.1087182
+"/home/joe/RiderProjects/LearnGameDev/Content/MainChar.png","/home/joe/RiderProjects/LearnGameDev/Content/bin/DesktopGL/Content/MainChar.xnb","TextureProcessor","Texture2DContent",1188,65621,0.0902317
