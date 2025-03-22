@@ -1,6 +1,6 @@
 using Microsoft.Xna.Framework;
 
-namespace LearnGameDev.Physics;
+namespace BoundInTime.Physics;
 
 public interface ICollisionUnit
 {
@@ -13,4 +13,6 @@ public interface ICollisionUnit
     Rectangle CalculateAABB();
 
     void CollisionHandle();
+
+    bool InAnimate();
 }

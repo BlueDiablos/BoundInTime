@@ -1,10 +1,10 @@
 using System;
-using LearnGameDev.Physics;
+using BoundInTime.Physics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
-namespace LearnGameDev.Sprites;
+namespace BoundInTime.Sprites;
 
 public class Player : Sprite, ICollisionUnit
 {
@@ -16,13 +16,13 @@ public class Player : Sprite, ICollisionUnit
 
     private const float JumpVelocity = 8.0f;
 
-    private UniformGrid.UniformGrid _grid { get; set; }
-
     public Vector2 CellLocation { get; set; }
 
     public ICollisionUnit NextUnit { get; set; }
 
     public ICollisionUnit PreviousUnit { get; set; }
+    
+    private UniformGrid.UniformGrid _grid;
 
     public Player(Game root, Vector2 location, in UniformGrid.UniformGrid grid) : base(root)
     {
@@ -44,6 +44,11 @@ public class Player : Sprite, ICollisionUnit
 
     private void HandleInput(KeyboardState currentKeyboardState)
     {
+        if (_grid.IsOutOfBound(this))
+        {
+            return;
+        }
+        
         if (currentKeyboardState.IsKeyDown(Keys.A))
         {
             if (Location.X - MovementSpeed != 0)
@@ -130,6 +135,11 @@ public class Player : Sprite, ICollisionUnit
 
     public void CollisionHandle()
     {
-        this.Location = Origin;
+        this.Location = new Vector2(0.0f,900.0f);
+    }
+
+    public bool InAnimate()
+    {
+        return false;
     }
 }

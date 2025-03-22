@@ -1,37 +1,22 @@
 using System;
-using LearnGameDev.Collisions;
-using LearnGameDev.Physics;
+using BoundInTime.Collisions;
+using BoundInTime.Physics;
 using Microsoft.Xna.Framework;
 
-namespace LearnGameDev.UniformGrid;
+namespace BoundInTime.UniformGrid;
 
 public class UniformGrid
 {
-    private int CellsCountX;
-    
-    private int CellsCountY;
+    private int CellsCount;
 
     private const int CellsSize = 80;
 
     private ICollisionUnit[,] _cells;
 
-    public UniformGrid(int screenWidth, int screenHeight)
+    public UniformGrid(int width)
     {
-        CellsCountX = screenWidth / CellsSize;
-        CellsCountY = screenHeight / CellsSize;
-        
-        _cells = new ICollisionUnit[CellsCountX, CellsCountY];
-    }
-
-    private void ClearGrid()
-    {
-        for (var x = 0; x < CellsCountX; x++)
-        {
-            for (var y = 0; y < CellsCountY; y++)
-            {
-                _cells[x, y] = null;
-            }
-        }
+        CellsCount = width / CellsSize;
+       _cells = new ICollisionUnit[CellsCount, CellsCount]; 
     }
 
     public void Add(in ICollisionUnit unit)
@@ -40,6 +25,7 @@ public class UniformGrid
         var cellY = unit.CalculateAABB().Y / CellsSize;
 
         unit.PreviousUnit = null;
+        unit.NextUnit = _cells[cellX, cellY];
         _cells[cellX, cellY] = unit;
 
         if (unit.NextUnit != null)
@@ -49,12 +35,12 @@ public class UniformGrid
 
         unit.CellLocation = new Vector2(cellX, cellY);
     }
-
+    
     public void HandleCollisions()
     {
-        for (var x = 0; x < CellsCountX; x++)
+        for (var x = 0; x < CellsCount; x++)
         {
-            for (var y = 0; y < CellsCountY; y++)
+            for (var y = 0; y < CellsCount; y++)
             {
                 CellHandler(_cells[x, y]);
             }
@@ -64,16 +50,12 @@ public class UniformGrid
     public void Move(in ICollisionUnit collisionUnit)
     {
         var currentCellX = (int)(collisionUnit.CellLocation.X);
-        Console.WriteLine($"Old cell X: {collisionUnit.CellLocation.X}");
 
         var currentCellY = (int)(collisionUnit.CellLocation.Y);
-        Console.WriteLine($"Old cell Y: {collisionUnit.CellLocation.Y}");
 
         var newCellX = (int)collisionUnit.CalculateAABB().Location.X / CellsSize;
-        Console.WriteLine($"Cell X: {newCellX}");
 
         var newCellY = (int)collisionUnit.CalculateAABB().Location.Y / CellsSize;
-        Console.WriteLine($"Cell Y: {newCellY}");
 
         if (currentCellX == newCellX && currentCellY == newCellY) return;
 
@@ -97,6 +79,21 @@ public class UniformGrid
         Add(collisionUnit);
     }
 
+    /// <summary>
+    /// Confirms if the object is touching the edge of the map and should not be able to move beyond this point
+    /// </summary>
+    /// <param name="unit"></param>
+    /// <returns>true/false</returns>
+    public bool IsOutOfBound(in ICollisionUnit unit)
+    {
+        var cellX = unit.CalculateAABB().X / CellsSize;
+        var cellY = unit.CalculateAABB().Y / CellsSize;
+        
+        //todo - this is only a test but should be developed further by checking if the location
+        //cell its at is colliding with the next scene 
+        return cellX < 0 || cellX >= CellsCount || cellY < 0 || cellY >= CellsCount;
+    }
+
     private void CellHandler(ICollisionUnit unit)
     {
         while (unit != null)
@@ -106,6 +103,7 @@ public class UniformGrid
             {
                 if (unit.CalculateAABB().Intersects(otherUnit.CalculateAABB()))
                 {
+                    Console.WriteLine("Collision!");
                     CollisionService.Calculate([unit, otherUnit]);
                 }
 
@@ -115,4 +113,5 @@ public class UniformGrid
             unit = unit.NextUnit;
         }
     }
+
 }

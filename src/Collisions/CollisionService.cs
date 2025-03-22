@@ -1,7 +1,6 @@
-using LearnGameDev.Physics;
-using LearnGameDev.Sprites;
+using BoundInTime.Physics;
 
-namespace LearnGameDev.Collisions;
+namespace BoundInTime.Collisions;
 
 public abstract class CollisionService
 {

@@ -1,13 +1,11 @@
-using LearnGameDev.Physics;
+using BoundInTime.Physics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace LearnGameDev.Sprites;
+namespace BoundInTime.Sprites;
 
 public class Enemy : Sprite, ICollisionUnit
 {
-    public UniformGrid.UniformGrid Grid { get; }
-
     public Vector2 CellLocation { get; set; }
 
     public ICollisionUnit NextUnit { get; set; }
@@ -24,6 +22,11 @@ public class Enemy : Sprite, ICollisionUnit
         
     }
 
+    public bool InAnimate()
+    {
+        return true;
+    }
+
     public Enemy(Game root, in UniformGrid.UniformGrid grid) : base(root)
     {
         ObjectWidth = 128.0f;
@@ -33,7 +36,6 @@ public class Enemy : Sprite, ICollisionUnit
         Location.Y = GetFloor();
         Location.X += 40;
         base.Location = Location;
-        Grid = grid;
         grid.Add(this);
     }
 }

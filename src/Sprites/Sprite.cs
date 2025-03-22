@@ -2,7 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace LearnGameDev.Sprites;
+namespace BoundInTime.Sprites;
 
 public abstract class Sprite(Game root)
 {
