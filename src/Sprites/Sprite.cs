@@ -27,7 +27,7 @@ public abstract class Sprite(Game root)
         return root.GraphicsDevice.Viewport.Height - ObjectHeight;
     }
 
-    protected float ObjectHeight
+    private float ObjectHeight
     {
         get
         {

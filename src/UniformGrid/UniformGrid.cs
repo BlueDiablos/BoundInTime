@@ -1,4 +1,5 @@
 using System;
+using LearnGameDev.Collisions;
 using LearnGameDev.Physics;
 using Microsoft.Xna.Framework;
 
@@ -6,22 +7,27 @@ namespace LearnGameDev.UniformGrid;
 
 public class UniformGrid
 {
-    private const int CellsCount = 10;
+    private int CellsCountX;
+    
+    private int CellsCountY;
 
     private const int CellsSize = 80;
 
-    private ICollisionUnit[,] _cells = new ICollisionUnit[CellsCount, CellsCount];
+    private ICollisionUnit[,] _cells;
 
-    public UniformGrid()
+    public UniformGrid(int screenWidth, int screenHeight)
     {
-        ClearGrid();
+        CellsCountX = screenWidth / CellsSize;
+        CellsCountY = screenHeight / CellsSize;
+        
+        _cells = new ICollisionUnit[CellsCountX, CellsCountY];
     }
 
     private void ClearGrid()
     {
-        for (var x = 0; x < CellsCount; x++)
+        for (var x = 0; x < CellsCountX; x++)
         {
-            for (var y = 0; y < CellsCount; y++)
+            for (var y = 0; y < CellsCountY; y++)
             {
                 _cells[x, y] = null;
             }
@@ -31,10 +37,9 @@ public class UniformGrid
     public void Add(in ICollisionUnit unit)
     {
         var cellX = unit.CalculateAABB().X / CellsSize;
-        var cellY = unit.CalculateAABB().Y  / CellsSize;
+        var cellY = unit.CalculateAABB().Y / CellsSize;
 
         unit.PreviousUnit = null;
-        unit.NextUnit = _cells[cellX, cellY];
         _cells[cellX, cellY] = unit;
 
         if (unit.NextUnit != null)
@@ -47,9 +52,9 @@ public class UniformGrid
 
     public void HandleCollisions()
     {
-        for (var x = 0; x < CellsCount; x++)
+        for (var x = 0; x < CellsCountX; x++)
         {
-            for (var y = 0; y < CellsCount; y++)
+            for (var y = 0; y < CellsCountY; y++)
             {
                 CellHandler(_cells[x, y]);
             }
@@ -74,29 +79,25 @@ public class UniformGrid
 
         if (collisionUnit.PreviousUnit != null)
         {
-            Console.WriteLine("Unlinking unit");
             //unlink the unit
             collisionUnit.PreviousUnit.NextUnit = collisionUnit.NextUnit;
         }
 
         if (collisionUnit.NextUnit != null)
         {
-            Console.WriteLine("Setting nexts previous to current previous");
             collisionUnit.NextUnit.PreviousUnit = collisionUnit.PreviousUnit;
         }
 
-        //todo handle out of bounds
         if (_cells[currentCellX, currentCellY] == collisionUnit)
         {
             //remove the unit if its the head
-            Console.WriteLine("removing the unit since its head");
             _cells[currentCellX, currentCellY] = collisionUnit.NextUnit;
         }
 
         Add(collisionUnit);
     }
 
-    private static void CellHandler(ICollisionUnit unit)
+    private void CellHandler(ICollisionUnit unit)
     {
         while (unit != null)
         {
@@ -105,7 +106,7 @@ public class UniformGrid
             {
                 if (unit.CalculateAABB().Intersects(otherUnit.CalculateAABB()))
                 {
-                    //todo handle collision 
+                    CollisionService.Calculate([unit, otherUnit]);
                 }
 
                 otherUnit = otherUnit.NextUnit;

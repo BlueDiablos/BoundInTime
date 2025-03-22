@@ -1,21 +1,15 @@
 using LearnGameDev.Physics;
+using LearnGameDev.Sprites;
 
 namespace LearnGameDev.Collisions;
 
-public class CollisionService
+public abstract class CollisionService
 {
-    private ICollisionUnit player;
-
-    private ICollisionUnit gameObject;
-
-    public CollisionService(ICollisionUnit player, ICollisionUnit gameObject)
+    public static void Calculate(in ICollisionUnit[] collisionUnits)
     {
-        this.player = player;
-        this.gameObject = gameObject;
-    }
-
-    public void Calculate()
-    {
-
+        foreach (var unit in collisionUnits)
+        {
+            unit.CollisionHandle();
+        }
     }
 }

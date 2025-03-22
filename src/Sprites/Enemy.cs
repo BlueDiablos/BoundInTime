@@ -19,6 +19,11 @@ public class Enemy : Sprite, ICollisionUnit
         return new Rectangle((int)Location.X, (int)Location.Y, (int)Texture.Width, (int)Texture.Height);
     }
 
+    public void CollisionHandle()
+    {
+        
+    }
+
     public Enemy(Game root, in UniformGrid.UniformGrid grid) : base(root)
     {
         ObjectWidth = 128.0f;
@@ -30,10 +35,5 @@ public class Enemy : Sprite, ICollisionUnit
         base.Location = Location;
         Grid = grid;
         grid.Add(this);
-    }
-
-    public void Destroy()
-    {
-        throw new System.NotImplementedException();
     }
 }

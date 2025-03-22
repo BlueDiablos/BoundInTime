@@ -8,12 +8,10 @@ namespace LearnGameDev;
 public class BoundInTime : Game
 {
     public GraphicsDeviceManager Graphics;
-
     private readonly Player _player;
     private readonly Enemy _enemy;
     private SpriteBatch _spriteBatch;
-
-    private UniformGrid.UniformGrid _grid = new();
+    private UniformGrid.UniformGrid _grid;
 
     public BoundInTime()
     {
@@ -29,6 +27,8 @@ public class BoundInTime : Game
 
         IsMouseVisible = true;
 
+        _grid = new UniformGrid.UniformGrid(Graphics.PreferredBackBufferWidth, Graphics.PreferredBackBufferHeight);
+
         _player = new Player(this, new Vector2(0.0f, 900.0f), _grid);
         _enemy = new Enemy(this, _grid);
     }
@@ -41,10 +41,7 @@ public class BoundInTime : Game
     protected override void Update(GameTime gameTime)
     {
         base.Update(gameTime);
-
         _player.Update(gameTime, Keyboard.GetState());
-        _grid.Move(_player);
-        _grid.HandleCollisions();
     }
 
     protected override void Draw(GameTime gameTime)

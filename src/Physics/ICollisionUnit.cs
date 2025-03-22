@@ -11,6 +11,6 @@ public interface ICollisionUnit
     ICollisionUnit PreviousUnit { get; set; }
 
     Rectangle CalculateAABB();
-    
-    void Destroy();
+
+    void CollisionHandle();
 }

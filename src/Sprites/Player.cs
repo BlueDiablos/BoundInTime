@@ -16,7 +16,7 @@ public class Player : Sprite, ICollisionUnit
 
     private const float JumpVelocity = 8.0f;
 
-    public UniformGrid.UniformGrid Grid { get; set; }
+    private UniformGrid.UniformGrid _grid { get; set; }
 
     public Vector2 CellLocation { get; set; }
 
@@ -32,9 +32,9 @@ public class Player : Sprite, ICollisionUnit
         Origin = new Vector2(Texture.Width / 2, Texture.Height);
         MovementSpeed = 4.0f;
         location.Y = GetFloor();
-        base.Location = location;
-        Grid = grid;
-        grid.Add(this);
+        Location = location;
+        _grid = grid;
+        _grid.Add(this);
     }
 
     private bool IsTouchingGround()
@@ -119,8 +119,8 @@ public class Player : Sprite, ICollisionUnit
     public void Update(GameTime gameTime, KeyboardState currentKeyboardState)
     {
         HandleInput(currentKeyboardState);
-        Grid.Move(this);
-        Grid.HandleCollisions();
+        _grid.Move(this);
+        _grid.HandleCollisions();
     }
 
     public Rectangle CalculateAABB()
@@ -128,8 +128,8 @@ public class Player : Sprite, ICollisionUnit
         return new Rectangle((int)Location.X, (int)Location.Y, (int)Texture.Width, (int)Texture.Height);
     }
 
-    public void Destroy()
+    public void CollisionHandle()
     {
-        
+        this.Location = Origin;
     }
 }

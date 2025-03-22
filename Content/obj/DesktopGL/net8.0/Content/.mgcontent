@@ -4,8 +4,8 @@
   <Platform>DesktopGL</Platform>
   <Config />
   <SourceFiles>
-    <File>/home/joe/RiderProjects/LearnGameDev/Content/MainChar.png</File>
-    <File>/home/joe/RiderProjects/LearnGameDev/Content/laser.png</File>
+    <File>/home/joe/RiderProjects/BoundInTime/Content/MainChar.png</File>
+    <File>/home/joe/RiderProjects/BoundInTime/Content/laser.png</File>
   </SourceFiles>
   <DestFiles>
     <File xsi:nil="true" />

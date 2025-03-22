@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>/home/joe/RiderProjects/LearnGameDev/Content/MainChar.png</SourceFile>
+  <SourceFile>/home/joe/RiderProjects/BoundInTime/Content/MainChar.png</SourceFile>
   <SourceTime>2025-02-14T22:36:17.1077958-05:00</SourceTime>
-  <DestFile>/home/joe/RiderProjects/LearnGameDev/Content/bin/DesktopGL/Content/MainChar.xnb</DestFile>
-  <DestTime>2025-02-14T22:36:40.7516825-05:00</DestTime>
+  <DestFile>/home/joe/RiderProjects/BoundInTime/Content/bin/DesktopGL/Content/MainChar.xnb</DestFile>
+  <DestTime>2025-03-21T19:46:58.5810557-04:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2024-08-16T13:05:56-04:00</ImporterTime>
   <Processor>TextureProcessor</Processor>
